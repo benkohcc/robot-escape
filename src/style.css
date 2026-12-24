@@ -1,0 +1,39 @@
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: #0a0c16; overflow: hidden; overscroll-behavior: none; color: #e8f6ff; font-family: ui-monospace, Menlo, Consolas, monospace; }
+body { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#game { position: absolute; inset: 0; width: 100vw; height: 100vh; height: 100dvh; }
+#game canvas { image-rendering: pixelated; display: block; touch-action: none; }
+#probe { position: fixed; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+#load { position: absolute; inset: 0; display: grid; place-items: center; font-weight: bold; letter-spacing: .3em; text-indent: .3em; color: #7af7ff; pointer-events: none; animation: load 1.2s steps(2, jump-none) infinite; }
+@keyframes load { from { opacity: 1 } to { opacity: .35 } }
+
+#touch { position: absolute; inset: 0; pointer-events: none; }
+#touch > div { position: absolute; pointer-events: auto; touch-action: none; }
+#touch .pad { left: calc(12px + env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); width: 156px; height: 84px; display: flex; gap: 8px; }
+#touch .key { background: rgba(16, 24, 48, .42); border: 3px solid rgba(154, 230, 255, .5); display: grid; place-items: center; }
+#touch .pad .key { flex: 1; pointer-events: none; }
+#touch .on { background: rgba(79, 214, 255, .5); border-color: #eaffff; }
+#touch svg { width: 34px; height: 34px; fill: #eaffff; opacity: .92; shape-rendering: crispEdges; }
+#touch .jump, #touch .fire, #touch .dash { width: 78px; height: 78px; }
+#touch .jump { right: calc(12px + env(safe-area-inset-right)); bottom: calc(26px + env(safe-area-inset-bottom)); }
+#touch .fire { right: calc(100px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); border-color: rgba(255, 190, 110, .65); }
+#touch .dash { right: calc(20px + env(safe-area-inset-right)); bottom: calc(114px + env(safe-area-inset-bottom)); width: 60px; height: 60px; }
+#touch .strike { right: calc(110px + env(safe-area-inset-right)); bottom: calc(98px + env(safe-area-inset-bottom)); width: 60px; height: 60px; border-color: rgba(122, 247, 255, .8); }
+#touch .strike.wait { opacity: .35; }
+#touch .fire.on { background: rgba(255, 170, 80, .55); }
+
+#rotate { display: none; position: fixed; inset: 0; z-index: 9; background: #0a0c16; align-items: center; justify-content: center; flex-direction: column; gap: 28px; font-size: 17px; text-align: center; padding: 24px; }
+#rotate .phone { width: 46px; height: 82px; border: 4px solid #7af7ff; animation: turn 2.4s steps(6) infinite; }
+@keyframes turn { 0%, 20% { transform: rotate(0) } 60%, 100% { transform: rotate(-90deg) } }
+@media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+@media (prefers-reduced-motion: reduce) { #rotate .phone { animation: none; transform: rotate(-90deg); } }
+
+dialog { margin: auto; width: min(520px, 92vw); max-height: 92dvh; overflow: auto; background: #1a2240; color: #e8f6ff; border: 3px solid #7af7ff; padding: 18px; -webkit-user-select: text; user-select: text; touch-action: auto; }
+dialog::backdrop { background: rgba(6, 8, 18, .75); }
+dialog h2 { font-size: 18px; margin-bottom: 8px; } dialog p { font-size: 14px; line-height: 1.45; margin-bottom: 10px; }
+dialog textarea { width: 100%; height: 66px; font: 16px ui-monospace, Menlo, monospace; background: #0c1126; color: #cfefff; border: 2px solid #46608c; padding: 8px; resize: none; -webkit-user-select: text; user-select: text; }
+dialog .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+dialog button { font: bold 14px ui-monospace, Menlo, monospace; min-height: 44px; padding: 0 14px; color: #0a0c16; background: #7af7ff; border: 0; cursor: pointer; }
+dialog button.alt { background: #33406b; color: #e8f6ff; } dialog button:focus-visible, dialog textarea:focus-visible { outline: 3px solid #ffd046; outline-offset: 2px; }
+dialog [role=status] { min-height: 20px; margin: 10px 0 0; color: #ffd046; }

@@ -59,5 +59,41 @@ Turn your phone sideways to play. For a full-screen view, add the game to your H
 
 Progress is saved on each device. To move it to another one, use the backup code in Settings.
 
+## For developers
+
+You need [Node.js](https://nodejs.org/) 22 or newer.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the game locally and reloads when you change something |
+| `npm test` | Runs every check, including that each level can be finished with nothing bought |
+| `npm run levels` | Rebuilds the level files from the layouts in `tools/` |
+| `npm run solve 2-5` | Finds a way through one level and saves it for the tests |
+| `npm run secrets 2-5` | Checks that every secret box in one level can be won |
+| `npm run difficulty 2-5` | Measures how forgiving one level is |
+| `npm run build` | Builds the finished game into `dist/` |
+| `npm run phone` | Builds the game and serves it to phones on the same Wi-Fi |
+| `npm run launch "What changed"` | Tests the game, saves your changes to GitHub and updates the public site |
+
+| Folder | What is inside |
+|---|---|
+| `src/sim` | The rules: movement, enemies, hazards and bosses, kept separate from the graphics |
+| `src/scenes` | What you see: the levels, menus, shop and ending |
+| `src/art`, `src/audio` | All pixel art, music and sound effects, drawn and played by code |
+| `src/levels` | The finished level files |
+| `tools` | Level layouts, the automated player and the build scripts |
+| `tests` | The checks, with recorded solutions for every level |
+
+Every push to `main` is tested, built and published to the public site by GitHub. If a test fails, the site keeps the version it has.
+
+[GAME_PLAN.md](GAME_PLAN.md) has the full design. It contains spoilers.
 
 Built with [Phaser](https://phaser.io/), [matter-js](https://brm.io/matter-js/), TypeScript and Vite.

@@ -1,0 +1,31 @@
+{
+  "name": "robot-escape",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "levels": "tsx tools/build-levels.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "solve": "tsx tools/solve.ts",
+    "icons": "tsx tools/icons.ts",
+    "difficulty": "tsx tools/difficulty.ts",
+    "launch": "sh tools/launch.sh",
+    "build": "npm run levels && npm run check && vite build --base ./",
+    "phone": "npm run build && vite preview --host",
+    "share": "npm run build && tsx tools/single-file.ts",
+    "secrets": "tsx tools/secrets.ts"
+  },
+  "dependencies": {
+    "matter-js": "^0.20.0",
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.20.2",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
